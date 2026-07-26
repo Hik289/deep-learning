@@ -12,17 +12,22 @@
   <img src="assets/readme-figure.png" alt="Deep Learning Research Workspace overview" width="100%">
 </p>
 
-**Figure 1.** The overview figure presents the repository as an applied modeling stack: clean data, select features, train specialized architectures, and compare results through repeatable experiments.
+## Abstract
 
-## Scope
+This repository is a conference-style artifact for applied deep learning for forecasting and feature-driven modeling. It packages the code and notes needed to inspect the central research question: How do feature selection and sequence architectures affect downstream forecasting experiments? The emphasis is on transparent entry points, reproducible execution, and clear separation between code, local data, and generated outputs.
 
-This repository is organized as a conference-style research artifact for feature selection, transformer-style models, and forecasting experiments. Deep Learning Research Workspace collects model families and utilities used across time-series forecasting, feature selection, and financial modeling experiments. The code is organized around reusable model folders and project-specific research tracks.
+## Artifact at a Glance
 
-The README is structured for fast inspection by reviewers and future collaborators: it states the artifact scope, the main entry points, the reproduction path, and the outputs that should be checked after a run.
+| Item | Details |
+| --- | --- |
+| Research question | How do feature selection and sequence architectures affect downstream forecasting experiments? |
+| Primary artifact | Feature utilities, model folders, and applied forecasting workspaces. |
+| Main entry points | `feature_selector.py`, `HIST/`, `IGMTF/`, `transformer/`, `spacetimeformer/` |
+| Expected outputs | Model runs, feature rankings, and experiment reports. |
 
-## Artifact Contents
+## Repository Structure
 
-| Component | Role |
+| Item | Details |
 | --- | --- |
 | `feature_selector.py` | feature screening and selection utilities. |
 | `dqac_sxy.py` | data-quality and cleaning helpers. |
@@ -30,29 +35,29 @@ The README is structured for fast inspection by reviewers and future collaborato
 | `spacetimeformer/`, `transformer/` | sequence modeling architectures and experiments. |
 | `qlib/` | quant research tooling integrated into the workspace. |
 
-## Reproduction Guide
+## Reproducibility Protocol
 
 1. `git clone git@github.com:Hik289/deep-learning.git`
 2. `python -m venv .venv && source .venv/bin/activate`
 3. `python -m pip install -U pip numpy pandas scipy scikit-learn matplotlib torch`
 4. Choose the model folder that matches the experiment, then run its local scripts or notebooks with the needed data paths.
+5. Record the data window, random seed, software versions, machine type, and exact command used for any full rerun.
+6. Store regenerated figures, tables, checkpoints, or reports under the existing result folders instead of overwriting raw inputs.
 
-For a full rerun, record the data window, random seed, software versions, machine type, and command used for each experiment. Keep raw datasets outside Git unless they are small public fixtures.
+## Evaluation Protocol
 
-## Experimental Workflow
-
-| Stage | What to Check |
+| Step | Reviewer-facing check |
 | --- | --- |
-| Setup | Confirm local data paths, environment packages, and any MATLAB or notebook paths before running experiments. |
-| Run | Execute the smallest script or notebook first, then scale to the full experiment once outputs match expectations. |
-| Inspect | Compare generated figures, logs, tables, and saved result folders against the intended analysis. |
-| Extend | Add new experiments as separate scripts or notebooks with explicit names instead of overwriting existing artifacts. |
+| Environment | Confirm the listed runtime or notebook environment starts without modifying tracked files. |
+| Minimal run | Execute the smallest entry point before launching longer experiments. |
+| Output check | Compare regenerated files with the expected figures, tables, logs, or reports named in this README. |
+| Extension check | Add new runs as separate scripts, notebooks, or result folders with explicit names. |
 
-## Expected Outputs
+## Expected Results
 
-- Recreated figures, tables, notebooks, reports, or saved result files from the listed entry points.
-- A clear mapping from each experiment command to its generated output location.
-- Updated notes when a script depends on local data, private paths, or external software.
+- The main scripts or notebooks should regenerate the project-specific artifacts listed in **Artifact at a Glance**.
+- Outputs should be traceable to a command, parameter setting, and data window.
+- Any private data path or machine-specific setting should be documented before sharing the artifact externally.
 
 ## Paper or Reference
 
@@ -60,7 +65,7 @@ No external paper link is currently attached to this project. For now, the code,
 
 ## Citation
 
-If this repository supports academic work, cite the linked paper when available. Otherwise cite the repository version used in your experiment.
+If this repository supports a paper, cite the paper first and the artifact version second. If no paper is attached, cite the repository snapshot used in the experiment.
 
 ```bibtex
 @misc{deep_learning_artifact_2026,
@@ -68,7 +73,7 @@ If this repository supports academic work, cite the linked paper when available.
   author = {Hik289},
   year = {2026},
   howpublished = {\url{https://github.com/Hik289/deep-learning}},
-  note = {Research artifact}
+  note = {Conference-style research artifact}
 }
 ```
 
@@ -76,11 +81,11 @@ If this repository supports academic work, cite the linked paper when available.
 
 No explicit license file is included yet. Add one before public reuse, redistribution, or package release.
 
-## Reviewer Notes
+## Reviewer Checklist
 
-| Item | Status |
+| Claim | How to inspect it |
 | --- | --- |
-| Code | Included in this repository. |
-| Data | Expected to be configured locally unless a small fixture is committed. |
-| Environment | Base dependencies are listed in the reproduction guide; pin a lockfile for archival release. |
-| Results | Store generated artifacts under the existing result, report, log, or output folders. |
+| Code availability | Code and notebooks are present in the repository. |
+| Reproducibility | The protocol above gives the expected setup and run order. |
+| Result traceability | Generated outputs should live in named result, report, log, or output folders. |
+| Extensibility | New experiments should preserve existing artifacts and add clearly named outputs. |
